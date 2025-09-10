@@ -5,9 +5,7 @@ const prices = [120, 30, 15]; // base price, shipping, handling
 const discountValue = 0.1;
 
 // functions
-function calculateSubtotal() {
-    return prices[0] + prices[1] + prices[2];
-}
+const calculateSubtotal = () => prices[0] + prices[1] + prices[2];
 
 const getDefaultDiscount = () => {
     return discountValue;

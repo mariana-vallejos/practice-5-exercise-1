@@ -1,0 +1,6 @@
+## Which hoisting behaviors you “broke” by using let/const and function expressions? Why this makes the code safer or more predictable? 
+
+By using let and const instead of var, I broke the hoisting behavior where variables are lifted to the top of their scope but initialized as undefined. This eliminates bugs from accessing variables before they are initialized. 
+For example, in the legacy code, productName was logged before it was defined, resulting in undefined. With let or const, this would throw a ReferenceError due to the Temporal Dead Zone (TDZ), which prevents variables from being accessed before their declaration. Similarly, the original getDefaultDiscount() function accessed discountValue before it was declared, returning undefined—a bug that is now prevented because discountValue is declared with const before any function that uses it.
+
+Also, by converting function declarations to const-bound function expressions or arrow functions, I removed function hoisting, which prevents calling functions before they are defined. These changes make the code safer and more predictable because everything must be declared before use, reducing unintended behavior and making the code’s execution flow easier to reason about.
